@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Calon Mahasiswa Baru — Universitas Bani Saleh (UBS)</title>
+  <meta name="description" content="Uji kesiapan dan temukan tipe mahasiswa kamu di Universitas Bani Saleh (UBS) lewat 30 pertanyaan seru, meme relatable, dan tes maestro!">
+  <meta name="keywords" content="Universitas Bani Saleh, UBS Bekasi, PMB UBS, Quiz Mahasiswa, Calon Mahasiswa Baru, Kampus Bekasi">
+  <meta name="author" content="Universitas Bani Saleh">
+
+  <!-- Favicon / Logo Icon -->
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="shortcut icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="logo.png">
+
+  <!-- Open Graph Meta Tags -->
+  <meta property="og:title" content="Quiz Calon Mahasiswa Baru — Universitas Bani Saleh (UBS)">
+  <meta property="og:description" content="Temukan tipe karakter mahasiswa kamu dan uji seberapa siap kamu kuliah di Universitas Bani Saleh!">
+  <meta property="og:image" content="logo.png">
+  <meta property="og:type" content="website">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Ambient Background Glowing Spheres -->
+  <div class="ambient-glow-1"></div>
+  <div class="ambient-glow-2"></div>
+  <div class="ambient-glow-3"></div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="app-container">
+
+    <!-- Top Navigation / Brand Bar -->
+    <header class="top-nav">
+      <div class="brand-badge">
+        <div class="brand-logo">
+          <img src="logo.png" alt="Logo Universitas Bani Saleh">
+        </div>
+        <div class="brand-info">
+          <h1>Universitas Bani Saleh</h1>
+          <p>PMB Campus Readiness & Personality Quiz</p>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <button id="btnViewMode" class="btn-icon" title="Ganti Mode Tampilan (Desktop / Mobile)" aria-label="Toggle Mode Tampilan">
+          📱
+        </button>
+        <button id="btnMute" class="btn-icon" title="Toggle Suara" aria-label="Toggle Suara">
+          🔊
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== SCREEN 1: WELCOME ==================== -->
+    <section id="welcomeScreen" class="screen active">
+      <div class="welcome-card">
+        <div class="welcome-hero-badge">
+          <img src="logo.png" alt="UBS" class="badge-mini-logo"> Official PMB Interactive Experience
+        </div>
+        <h2>Seberapa Siap Kamu Jadi Mahasiswa UBS? 🚀</h2>
+        <p class="subtitle">
+          30 Pertanyaan seru melintasi 6 level: dari pemanasan Gen Z, fakta kampus UBS Bekasi, tes refleks darurat, hingga Final Boss Level Maestro!
+        </p>
+
+        <!-- Level Preview Grid -->
+        <div class="level-preview-grid">
+          <div class="level-preview-item">
+            <span class="level-preview-icon">🟢</span>
+            <div class="level-preview-info">
+              <h4>Level 1 — Pemanasan</h4>
+              <p>Icebreaker & mental check awal</p>
+            </div>
+          </div>
+          <div class="level-preview-item">
+            <span class="level-preview-icon">🟡</span>
+            <div class="level-preview-info">
+              <h4>Level 2 — UBS Knowledge</h4>
+              <p>Fakta kampus, prodi & Bekasi</p>
+            </div>
+          </div>
+          <div class="level-preview-item">
+            <span class="level-preview-icon">🔵</span>
+            <div class="level-preview-info">
+              <h4>Level 3 — Gen Z Moment</h4>
+              <p>Situasi relatable perkuliahan</p>
+            </div>
+          </div>
+          <div class="level-preview-item">
+            <span class="level-preview-icon">🔥</span>
+            <div class="level-preview-info">
+              <h4>Level 4 — Mahasiswa Readiness</h4>
+              <p>Tugas kelompok, skill & survival</p>
+            </div>
+          </div>
+          <div class="level-preview-item">
+            <span class="level-preview-icon">🚀</span>
+            <div class="level-preview-info">
+              <h4>Level 5 — Future Student</h4>
+              <p>Mindset inovasi & organisasi</p>
+            </div>
+          </div>
+          <div class="level-preview-item">
+            <span class="level-preview-icon">👑</span>
+            <div class="level-preview-info">
+              <h4>Level Maestro — Boss Mode</h4>
+              <p>Speed round & pembuktian akhir</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Name Input -->
+        <div class="name-input-group">
+          <label for="playerNameInput">Ketik Nama Kamu / Panggilan:</label>
+          <div class="name-input-wrapper">
+            <input type="text" id="playerNameInput" placeholder="Contoh: Farras / Sarah..." maxlength="30" autocomplete="off">
+          </div>
+        </div>
+
+        <!-- Start Button -->
+        <button id="btnStartQuiz" class="btn-primary">
+          <span>Mulai Petualangan Quiz</span>
+          <span>⚡</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2: QUIZ ==================== -->
+    <section id="quizScreen" class="screen">
+      <!-- Status & Progress Bar -->
+      <div class="quiz-status-bar">
+        <div class="status-header">
+          <div class="current-level-tag" id="levelBadgeText">
+            🟢 LEVEL 1 — PEMANASAN
+          </div>
+          <div class="stats-cluster">
+            <div class="streak-pill" id="streakPill" title="Streak Combo">
+              🔥 <span id="streakCountText">0x</span>
+            </div>
+            <div class="score-display">
+              ⚡ <span id="scoreValueText">0</span> XP
+            </div>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressBarFill"></div>
+        </div>
+      </div>
+
+      <!-- Speed Challenge Pulsing Timer (Hidden by default) -->
+      <div class="speed-timer-container" id="speedTimerContainer">
+        <div class="speed-timer-header">
+          <span>⚡ SPEED CHALLENGE: JAWAB SEBELUM HABIS!</span>
+          <span id="speedTimerText">10s</span>
+        </div>
+        <div class="speed-timer-track">
+          <div class="speed-timer-fill" id="speedTimerFill"></div>
+        </div>
+      </div>
+
+      <!-- Main Question Card -->
+      <div class="question-card">
+        <div class="question-meta">
+          <span class="question-counter" id="questionCounter">SOAL 1 / 30</span>
+          <span class="question-badge-type" id="questionBadgeType">Icebreaker</span>
+        </div>
+
+        <h2 class="question-text" id="questionText">
+          Memuat pertanyaan...
+        </h2>
+
+        <!-- Option Buttons (A, B, C, D) -->
+        <div class="options-grid" id="optionsContainer">
+          <!-- Dynamically inserted via JS -->
+        </div>
+
+        <!-- Dynamic Reaction Toast / Drawer -->
+        <div class="reaction-drawer" id="reactionDrawer">
+          <div class="reaction-header">
+            <div class="reaction-tag" id="reactionTag">✨ REAKSI</div>
+            <div class="reaction-points" id="reactionPoints">+100 XP</div>
+          </div>
+          <p class="reaction-specific-text" id="reactionSpecificText">Penjelasan pilihan kamu...</p>
+          <div class="reaction-quote-text" id="reactionQuoteText">“Kutipan feedback dosen...”</div>
+          <button id="btnNextQuestion" class="btn-next-question">
+            <span>Lanjut Soal Berikutnya</span>
+            <span>👉</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 3: RESULT ==================== -->
+    <section id="resultScreen" class="screen">
+      <div class="result-container">
+        
+        <!-- Hero Archetype Card -->
+        <div class="result-hero-card">
+          <div class="result-hero-badge">🏆 HASIL PROFIL MAHASISWA UBS</div>
+          <p class="result-player-name" id="resultPlayerName">Halo, Calon Mahasiswa!</p>
+          <h2 class="result-archetype-title" id="resultArchetypeTitle">The Maestro All-Rounder</h2>
+          <p class="result-archetype-tagline" id="resultArchetypeTagline">Kandidat Mahasiswa Legenda UBS</p>
+          <p class="result-archetype-desc" id="resultArchetypeDesc">
+            Deskripsi lengkap kepribadian dan potensi suksesmu di kampus Universitas Bani Saleh.
+          </p>
+
+          <!-- Highlights Numbers -->
+          <div class="score-summary-grid">
+            <div class="score-box">
+              <div class="score-box-val gold" id="resultFinalScore">3,850</div>
+              <div class="score-box-label">Total Skor XP</div>
+            </div>
+            <div class="score-box">
+              <div class="score-box-val cyan" id="resultMaxStreak">8x</div>
+              <div class="score-box-label">Max Streak Combo</div>
+            </div>
+            <div class="score-box">
+              <div class="score-box-val emerald" id="resultAccuracy">100%</div>
+              <div class="score-box-label">Akurasi Knowledge</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats Breakdown Card -->
+        <div class="stats-breakdown-card">
+          <h3>📊 Radar Kemampuan Mahasiswa</h3>
+          
+          <div class="stat-row">
+            <div class="stat-info">
+              <span>UBS & Academic Knowledge</span>
+              <span id="statKnowledgeVal">95%</span>
+            </div>
+            <div class="stat-bar-track">
+              <div class="stat-bar-fill" id="statKnowledgeFill" style="width: 95%;"></div>
+            </div>
+          </div>
+
+          <div class="stat-row">
+            <div class="stat-info">
+              <span>Gen Z Survival & Clutch Reflex</span>
+              <span id="statSurvivalVal">90%</span>
+            </div>
+            <div class="stat-bar-track">
+              <div class="stat-bar-fill" id="statSurvivalFill" style="width: 90%;"></div>
+            </div>
+          </div>
+
+          <div class="stat-row">
+            <div class="stat-info">
+              <span>Social, Networking & Public Speaking</span>
+              <span id="statSocialVal">92%</span>
+            </div>
+            <div class="stat-bar-track">
+              <div class="stat-bar-fill" id="statSocialFill" style="width: 92%;"></div>
+            </div>
+          </div>
+
+          <div class="stat-row">
+            <div class="stat-info">
+              <span>Innovation, Tech & Problem Solving</span>
+              <span id="statInnovationVal">96%</span>
+            </div>
+            <div class="stat-bar-track">
+              <div class="stat-bar-fill" id="statInnovationFill" style="width: 96%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Certificate Download & Share Card -->
+        <div class="certificate-preview-card">
+          <h3>🎓 Kartu Profil & Sertifikat Kamu</h3>
+          <p>Download gambar badge sertifikat resmi untuk dipajang di Instagram Story atau WhatsApp Status!</p>
+          
+          <div class="certificate-canvas-wrapper">
+            <canvas id="certificateCanvas"></canvas>
+          </div>
+
+          <div class="certificate-actions">
+            <button id="btnDownloadCert" class="btn-primary">
+              <span>📥 Download Sertifikat (PNG)</span>
+            </button>
+            <button id="btnShareWA" class="btn-secondary">
+              <span>📲 Share ke WhatsApp</span>
+            </button>
+            <button id="btnCopyShare" class="btn-secondary">
+              <span>📋 Salin Ringkasan</span>
+            </button>
+            <button id="btnRestartQuiz" class="btn-secondary">
+              <span>🔄 Main Lagi</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- PMB UBS Official Links Card -->
+        <div class="pmb-cta-card">
+          <h3>🚀 Siap Melangkah Bersama Universitas Bani Saleh?</h3>
+          <p>
+            Wujudkan masa depan gemilang dengan pilihan program studi unggulan, fasilitas modern, dan beasiswa menarik di kampus UBS Kota Bekasi!
+          </p>
+          <div class="pmb-links-grid">
+            <a href="https://pmb.ubs.ac.id" target="_blank" rel="noopener noreferrer" class="pmb-link-btn primary">
+              <span>🌐 Portal PMB UBS</span>
+            </a>
+            <a href="https://ubs.ac.id" target="_blank" rel="noopener noreferrer" class="pmb-link-btn secondary">
+              <span>🏛️ Website Resmi UBS</span>
+            </a>
+            <a href="https://wa.me/6281212345678?text=Halo%20Admin%20PMB%20UBS,%20saya%20tertarik%20mendaftar%20kuliah%20di%20Universitas%20Bani%20Saleh" target="_blank" rel="noopener noreferrer" class="pmb-link-btn whatsapp">
+              <span>💬 Tanya Admin PMB (WA)</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Level Up Modal Overlay -->
+  <div class="level-up-modal" id="levelUpModal">
+    <div class="level-up-box">
+      <div class="level-up-badge" id="levelUpBadge">🟡</div>
+      <h3 id="levelUpTitle">LEVEL UP!</h3>
+      <p id="levelUpDesc">Selamat datang di level berikutnya!</p>
+      <button id="btnContinueLevel" class="btn-primary">
+        <span>Lanjut Gas Pol! 🚀</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="questions.js"></script>
+  <script src="audio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
